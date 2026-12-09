@@ -314,6 +314,7 @@
     const observer = new MutationObserver((records) => {
       for (const record of records) {
         if (record.type === 'characterData') translateTextNode(record.target);
+        else if (record.type === 'attributes') translateElementAttributes(record.target);
         else {
           for (const node of record.addedNodes) {
             if (node.nodeType === Node.TEXT_NODE) translateTextNode(node);
@@ -323,7 +324,10 @@
       }
       installToggle();
     });
-    observer.observe(document.body, { childList:true, subtree:true, characterData:true });
+    observer.observe(document.body, {
+      childList:true, subtree:true, characterData:true, attributes:true,
+      attributeFilter:['title','aria-label','placeholder']
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
   else start();
