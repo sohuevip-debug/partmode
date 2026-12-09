@@ -505,6 +505,14 @@
     'start':'起点','end':'终点','miter':'斜接','cope':'切口','full-profile':'全轮廓','one-pitch-taper':'单螺距锥度',
     'structural-member':'结构构件','body-axis':'实体轴向','cut-list':'切割清单','x':'X 轴','y':'Y 轴','z':'Z 轴',
     'base-flange':'基体法兰','edge-flange':'边线法兰','square-groove':'方形坡口','v-groove':'V 形坡口'
+    'curve':'曲线','mirror':'镜像','sketch':'草图','variable':'可变','channel':'槽钢','i-section':'工字钢','tee':'T 型钢',
+    'rectangular-bar':'矩形钢','equal-angle':'等边角钢','top-left':'左上','top-center':'顶部居中','top-right':'右上',
+    'middle-left':'左侧居中','center':'中心','middle-right':'右侧居中','bottom-left':'左下','bottom-center':'底部居中','bottom-right':'右下',
+    'rect-20x10':'矩形 20×10','rect-40x20':'矩形 40×20','rect-60x30':'矩形 60×30',
+    'angle-30x30x3':'角钢 30×30×3','angle-40x40x4':'角钢 40×40×4','angle-50x50x5':'角钢 50×50×5',
+    'channel-50x25x4':'槽钢 50×25×4','channel-80x40x5':'槽钢 80×40×5','channel-100x50x6':'槽钢 100×50×6',
+    'i-80x40x5':'工字钢 80×40×5','i-100x50x6':'工字钢 100×50×6','i-120x60x6':'工字钢 120×60×6',
+    'tee-50x40x5':'T 型钢 50×40×5','tee-70x50x6':'T 型钢 70×50×6','tee-90x60x6':'T 型钢 90×60×6'
   });
   const EN = Object.freeze({});
   const originalText = new WeakMap();
