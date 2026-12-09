@@ -49,7 +49,8 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
       if (!node.__partmodeOriginal) node.__partmodeOriginal = node.nodeValue;
-      node.nodeValue = translateValue(node.__partmodeOriginal, language);
+      const translated = translateValue(node.__partmodeOriginal, language);
+      if (node.nodeValue !== translated) node.nodeValue = translated;
     }
     document.querySelectorAll('[title],[aria-label],[placeholder]').forEach((el) => {
       for (const attr of ['title','aria-label','placeholder']) {
