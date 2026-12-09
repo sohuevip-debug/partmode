@@ -185,7 +185,25 @@
     'Search components':'搜索组件','Click a card to inspect its recipe':'单击卡片查看特征方案',
     'Select a component to see its parameters and feature recipe.':'选择组件以查看参数和特征方案。',
     'Open editable template':'打开可编辑模板','No rows yet. Create a configuration from the part’s current values.':'暂无数据行。请使用零件当前值创建配置。',
-    'The studio needs JavaScript.':'工作台需要启用 JavaScript。'
+    'The studio needs JavaScript.':'工作台需要启用 JavaScript。',
+    'Fit model':'缩放至模型','Cycle selection filter':'循环切换选择过滤器','Box selection':'框选','Isolate selection':'隔离所选对象',
+    'Hide selection':'隐藏所选对象','Show all':'显示全部','Edit selection':'编辑所选对象','Suppress or restore':'压缩或恢复',
+    'Toggle section':'切换剖切','Fit the part to the view':'缩放零件以适应视图','Delete the selected feature':'删除所选特征',
+    'Cancel the current operation':'取消当前操作','Apply the current operation':'应用当前操作','Reset keyboard shortcuts':'重置键盘快捷键',
+    'Select a face':'选择面','Select an edge':'选择边','Select a vertex':'选择顶点','Select a body':'选择实体',
+    'Select a component':'选择组件','Select a feature':'选择特征','No selection':'未选择对象','No active document':'没有活动文档',
+    'Create sheet metal':'创建钣金','Base flange':'基体法兰','Edge flange':'边线法兰','Miter flange':'斜接法兰',
+    'Bend':'折弯','Unfold':'展开','Fold':'折叠','Flat pattern':'平板展开图','Bend radius':'折弯半径',
+    'Bend allowance':'折弯补偿','K-factor':'K 因子','Thickness':'厚度','Relief':'折弯释放槽',
+    'Rip':'撕裂','Hem':'卷边','Corner relief':'拐角释放槽','Sheet metal rule':'钣金规则',
+    'Create weld bead':'创建焊缝','Weld path':'焊缝路径','Weld size':'焊缝尺寸','Weld length':'焊缝长度',
+    'Assembly structure':'装配结构','Ground component':'固定组件','Fix component':'固定组件','Float component':'浮动组件',
+    'Insert mate':'添加配合','Suppress mate':'压缩配合','Unsuppress mate':'恢复配合',
+    'Drawing sheet':'工程图图纸','Title block':'标题栏','Projection view':'投影视图','Section view':'剖视图',
+    'Detail view':'局部放大视图','Balloon':'序号球标','Revision':'修订','Revision cloud':'修订云线',
+    'Line weight':'线宽','Line type':'线型','Scale 1:1':'比例 1:1','Export drawing':'导出工程图',
+    'Version history':'版本历史','Check in':'签入','Check out':'签出','Create branch':'创建分支',
+    'Initial controlled version':'初始受控版本','Version message':'版本说明'
     ,'PartMode: CLI-native agentic browser CAD':'PartMode：基于浏览器的参数化 CAD'
     ,'V8 · CLI-native agentic CAD':'V8 · 智能体原生 CAD'
     ,'— Part Design':'— 零件设计','CFG · None':'配置 · 无','Manage part configurations and design table.':'管理零件配置和设计表。'
@@ -262,7 +280,8 @@
     if (!renderedAttributes.has(element)) renderedAttributes.set(element, new Map());
     const originals = originalAttributes.get(element);
     const rendered = renderedAttributes.get(element);
-    for (const name of ['title','aria-label','placeholder']) {
+    for (const name of ['title','aria-label','placeholder','value']) {
+      if (name === 'value' && !((element.tagName === 'INPUT' && /^(button|submit|reset)$/i.test(element.type)) || element.tagName === 'BUTTON')) continue;
       if (!element.hasAttribute(name)) continue;
       const current = element.getAttribute(name);
       if (!originals.has(name) || current !== rendered.get(name)) originals.set(name, current);
@@ -285,10 +304,11 @@
     if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
     root.querySelectorAll?.('[title],[aria-label],[placeholder]').forEach(translateElementAttributes);
     document.documentElement.lang = language;
+    if (document.title) document.title = translate(document.title);
     const button = document.getElementById('pm-language-toggle');
     if (button) {
       button.textContent = language === 'zh-CN' ? 'EN' : '中文';
-      button.title = language === 'zh-CN' ? 'Switch to English' : '切换到简体中文';
+      button.title = language === 'zh-CN' ? '切换到英文' : 'Switch to Chinese';
       button.setAttribute('aria-label', button.title);
     }
   }
@@ -326,7 +346,7 @@
     });
     observer.observe(document.body, {
       childList:true, subtree:true, characterData:true, attributes:true,
-      attributeFilter:['title','aria-label','placeholder']
+      attributeFilter:['title','aria-label','placeholder','value']
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
