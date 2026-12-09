@@ -1,97 +1,292 @@
-// Lightweight UI language switch for PartMode. Geometry, document data and API identifiers are untouched.
+// Simplified Chinese UI layer for PartMode. CAD identifiers, model data and geometry APIs remain unchanged.
 (() => {
-  const KEY = 'partmode.ui.language';
-  const dictionaries = {
-    'zh-CN': {
-      'Application bar':'应用栏','Current document':'当前文档','Edit history':'编辑历史','Project and export':'项目与导出',
-      'Template library':'模板库','Configurations':'配置','Save':'保存','Open':'打开','Recover':'恢复','Clear':'清空',
-      'Sign in':'登录','Help':'帮助','Full screen':'全屏','CAD ribbon':'CAD 功能区','Ribbon tabs':'功能选项卡',
-      'Home':'主页','Sketch':'草图','3D Tools':'三维工具','Assembly':'装配','View':'视图','Manage':'管理','Output':'输出',
-      '3D modeling':'三维建模','Create and refine solid bodies':'创建和编辑实体','Create':'创建','Modify':'修改','Project':'项目',
-      'Extrude':'拉伸','Cut':'切除','Revolve':'旋转','Fillet edge':'圆角','Chamfer edge':'倒角','Shell body':'抽壳',
-      'Part Design':'零件设计','Untitled part':'未命名零件','Saved locally':'已保存到本地','Saving…':'正在保存…',
-      'Storage unavailable':'本地存储不可用','Undo':'撤销','Redo':'重做','Template':'模板','Part':'零件',
-      'New sketch':'新建草图','Select':'选择','Move':'移动','Rotate':'旋转','Delete':'删除','Cancel':'取消',
-      'Apply':'应用','Close':'关闭','Done':'完成','Update':'更新','Add':'添加','Remove':'移除','Reset':'重置',
-      'Settings':'设置','Properties':'属性','Feature tree':'特征树','Model':'模型','Bodies':'实体','Parameters':'参数',
-      'Dimensions':'尺寸','Constraints':'约束','Geometry':'几何','Inspection':'检查','Measurements':'测量',
-      'Export':'导出','Import':'导入','Drawing':'工程图','Drawings':'工程图','Section view':'剖视图',
-      'Exploded view':'爆炸视图','Material':'材料','Mass properties':'质量属性','Volume':'体积','Surface area':'表面积',
-      'Keyboard shortcuts':'键盘快捷键','Keyboard shortcuts reset.':'键盘快捷键已重置。',
-      'Open the Template library':'打开模板库','Manage part configurations and design table':'管理零件配置和设计表',
-      'Download project file':'下载项目文件','Open project file':'打开项目文件','Recover a local project state':'恢复本地项目状态',
-      'Clear part':'清空零件','Export STEP':'导出 STEP','Export STL':'导出 STL','Export SVG drawing sheet':'导出 SVG 工程图',
-      'Print':'打印','Download PDF':'下载 PDF','Versions and releases':'版本与发布','Lifecycle':'生命周期',
-      'Add symbol':'添加符号','Add table':'添加表格','Add alignment':'添加对齐','Apply sheet':'应用图纸',
-      'Move up':'上移','Move down':'下移','Delete sheet':'删除图纸','New reusable block':'新建可复用块',
-      'New drawing table':'新建工程图表格','No authored alignment':'尚无已创建的对齐关系',
-      'Select one or more active structural-member features. Length and start/end cuts resolve from current exact geometry.':'选择一个或多个有效结构构件特征。长度及起止切口将根据当前精确几何计算。',
-      'Awaiting structured CAD events…':'等待 CAD 事件…','Saved locally':'已保存到本地'
-    },
-    en: {}
-  };
-  const translateValue = (value, lang) => {
-    if (lang === 'en') return value;
-    const key = value.trim();
-    const translated = dictionaries['zh-CN'][key];
-    if (!translated) return value;
-    const leading = value.match(/^\s*/)?.[0] || '';
-    const trailing = value.match(/\s*$/)?.[0] || '';
+  'use strict';
+  const STORAGE_KEY = 'partmode.ui.language';
+  const ZH = Object.freeze({
+    'Application bar':'应用栏','Current document':'当前文档','Edit history':'编辑历史','Project and export':'项目与导出',
+    'Template library':'模板库','Configurations':'配置','Save':'保存','Open':'打开','Recover':'恢复','Clear':'清空',
+    'Sign in':'登录','Help':'帮助','Full screen':'全屏','CAD ribbon':'CAD 功能区','Ribbon tabs':'功能选项卡',
+    'Home':'主页','Sketch':'草图','3D Tools':'三维工具','Assembly':'装配','View':'视图','Manage':'管理','Output':'输出',
+    '3D modeling':'三维建模','Create and refine solid bodies':'创建和编辑实体','Create':'创建','Modify':'修改','Project':'项目',
+    'Extrude':'拉伸','Cut':'切除','Revolve':'旋转','Fillet edge':'边圆角','Chamfer edge':'倒角','Shell body':'抽壳',
+    'Part Design':'零件设计','Untitled part':'未命名零件','Saved locally':'已保存到本地','Saving…':'正在保存…',
+    'Storage unavailable':'本地存储不可用','Undo':'撤销','Redo':'重做','Template':'模板','Part':'零件',
+    'New sketch':'新建草图','Select':'选择','Move':'移动','Rotate':'旋转','Delete':'删除','Cancel':'取消',
+    'Apply':'应用','Close':'关闭','Done':'完成','Update':'更新','Add':'添加','Remove':'移除','Reset':'重置',
+    'Settings':'设置','Properties':'属性','Feature tree':'特征树','Model':'模型','Bodies':'实体','Parameters':'参数',
+    'Dimensions':'尺寸','Constraints':'约束','Geometry':'几何','Inspection':'检查','Measurements':'测量',
+    'Export':'导出','Import':'导入','Drawing':'工程图','Drawings':'工程图','Section view':'剖视图',
+    'Exploded view':'爆炸视图','Material':'材料','Mass & health':'质量与健康检查','Mass properties':'质量属性',
+    'Volume':'体积','Surface area':'表面积','Keyboard shortcuts':'键盘快捷键','Keyboard shortcuts reset.':'键盘快捷键已重置。',
+    'Open the Template library':'打开模板库','Manage part configurations and design table':'管理零件配置和设计表',
+    'Download project file':'下载项目文件','Open project file':'打开项目文件','Recover a local project state':'恢复本地项目状态',
+    'Clear part':'清空零件','Export STEP':'导出 STEP','Export STL':'导出 STL','Export SVG drawing sheet':'导出 SVG 工程图',
+    'Export named AMF in millimetres':'导出 AMF（毫米）','Export named 3MF package in millimetres':'导出 3MF（毫米）',
+    'Export DXF drawing sheet (R12, millimetres)':'导出 DXF 工程图（R12，毫米）',
+    'Print or download a scaled PDF drawing':'打印或下载按比例 PDF 工程图','Print':'打印','Download PDF':'下载 PDF',
+    'Versions and releases':'版本与发布','Lifecycle':'生命周期','Add symbol':'添加符号','Add table':'添加表格',
+    'Add alignment':'添加对齐','Apply sheet':'应用图纸','Move up':'上移','Move down':'下移','Delete sheet':'删除图纸',
+    'New reusable block':'新建可复用块','New drawing table':'新建工程图表格','No authored alignment':'尚无已创建的对齐关系',
+    'Select one or more active structural-member features. Length and start/end cuts resolve from current exact geometry.':'选择一个或多个有效结构构件特征。长度及起止切口将根据当前精确几何计算。',
+    'Awaiting structured CAD events…':'等待 CAD 事件…','PartMode home':'PartMode 首页','Undo (Ctrl+Z)':'撤销（Ctrl+Z）',
+    'Redo (Ctrl+Shift+Z)':'重做（Ctrl+Shift+Z）','Sign in or create account':'登录或创建账户',
+    'Extrude a closed profile':'拉伸封闭轮廓','Remove material with a profile':'使用轮廓切除材料',
+    'Revolve a profile around its axis':'将轮廓绕轴旋转','Fillet edge':'边圆角','Chamfer edge':'倒角',
+    'Create':'创建','Modeling':'建模','Hole Wizard':'孔向导','Thread':'螺纹','Structural member':'结构构件',
+    'Structural treatment':'结构处理','Weld bead':'焊缝','Sheet metal':'钣金','Solid editing':'实体编辑',
+    'Split body':'分割实体','Direct Push/Pull':'直接推拉','Replace Face':'替换面','Delete Face':'删除面',
+    'Reference':'参考','Plane':'基准面','Coordinates':'坐标','Curve point':'曲线点','Reference curve':'参考曲线',
+    'Sketch reuse':'草图复用','Align':'对齐','Profile':'型材轮廓','Path':'路径','Advanced shape':'高级形状',
+    'Loft':'放样','Sweep':'扫掠','Partial revolve':'部分旋转','Draft':'拔模','Thicken':'加厚',
+    'Variable fillet':'可变圆角','Face fillet':'面圆角','Pattern':'阵列','Transform':'变换','Copy':'复制',
+    'Mirror':'镜像','Scale':'缩放','Navigation':'导航','Top view':'俯视图','Isometric':'等轴测','Fit model':'缩放至模型',
+    'PDF / Print':'PDF / 打印','Draw and constrain':'绘制与约束','Line':'直线','Arc':'圆弧','Spline':'样条曲线',
+    'Rectangle':'矩形','Circle':'圆','Polygon':'多边形','Offset':'偏移','Trim':'修剪','Pan':'平移',
+    'Structure':'结构','Create assembly':'创建装配','Insert component':'插入组件','Smart Fastener':'智能紧固件',
+    'Assembly Cut / Hole':'装配切除 / 孔','Linked duplicate':'关联副本','Make independent':'转为独立副本',
+    'Replace':'替换','Component variant':'组件变体','Drag with mates':'使用配合拖动','Rigid mates':'刚性配合',
+    'Fixed':'固定','Coincident':'重合','Concentric':'同心','Distance':'距离','Angle':'角度','Parallel':'平行',
+    'Perpendicular':'垂直','Tangent':'相切','Revolute':'旋转配合','Slider':'滑动配合','Advanced mates':'高级配合',
+    'Width':'宽度','Symmetry':'对称','Linear coupler':'线性耦合','Limit distance':'距离限制','Limit angle':'角度限制',
+    'Mechanical mates':'机械配合','Gear':'齿轮','Hinge':'铰链','Context':'上下文','Edit component':'编辑组件',
+    'Return to assembly':'返回装配','Component pattern':'组件阵列','Inspect':'检查','Section':'剖切','Explode':'爆炸视图',
+    'Axial stages':'轴向阶段','Save measure':'保存测量','Measurements':'测量','Clearance':'间隙','Interference':'干涉',
+    'Shaded + edges':'着色 + 边线','Wireframe':'线框','Hidden line':'隐藏线','Ghost':'幽灵显示','Fit assembly':'缩放至装配',
+    'Assembly STEP':'装配 STEP','Named views':'命名视图','Top':'顶视','Front':'前视','Right':'右视',
+    'Saved view state':'已保存视图状态','Name':'名称','Save orientation':'保存方向','Save display':'保存显示状态',
+    'Orientations':'方向','Display states':'显示状态','Scene and lighting':'场景与光照','Preset':'预设',
+    'CAD studio':'CAD 工作台','Softbox':'柔光箱','Daylight':'日光','Dark room':'暗室','Exposure':'曝光',
+    'RealView-style':'RealView 风格','Contact shadows':'接触阴影','Apply scene':'应用场景','Viewport':'视口',
+    'Navigation help':'导航帮助','Add-ins':'插件','PDM':'产品数据管理','History':'历史记录','Design check':'设计检查',
+    'Export model':'导出模型','Cut list':'切割清单','Project file':'项目文件','Start':'开始',
+    'Parametric body':'参数化实体','Origin':'原点','Reference geometry':'参考几何','Base plane':'基准面',
+    'Datums':'基准元素','Sketches':'草图','Body patterns':'实体阵列','Components':'组件','Mates':'配合',
+    'Views & stages':'视图与阶段','No active body':'没有活动实体','The first solid feature creates a body.':'第一个实体特征将创建一个实体。',
+    'Feature history':'特征历史','No features yet. Start with Extrude.':'暂无特征。请从“拉伸”开始。',
+    'Ready':'就绪','Editing in assembly context':'正在装配上下文中编辑','Orbit':'旋转视图','Fit':'缩放至适合',
+    'Filter':'筛选','Auto':'自动','Faces':'面','Edges':'边','Vertices':'顶点','Select other':'选择其他',
+    'Box select':'框选','Edit':'编辑','Suppress / restore':'压缩 / 恢复','Hide':'隐藏','Isolate':'隔离',
+    'Show all':'显示全部','Suppress':'压缩','New part':'新建零件','Choose a starting point':'选择起点',
+    'Browse all templates':'浏览全部模板','Blank sketch':'空白草图','Open a project':'打开项目',
+    'Preparing Studio tools…':'正在准备工作台工具…','Help and keyboard reference':'帮助与快捷键参考',
+    'Next face':'下一个面','Use this face':'使用此面','Use the base plane':'使用基准面',
+    'Click edges on the part to pick them':'单击零件边以选择','Radius':'半径','Height':'高度',
+    'More options':'更多选项','Result':'结果','new body':'新实体','subtract':'减去','intersect':'相交',
+    'Target':'目标','Closed profile recognised':'已识别封闭轮廓','Press / Pull':'按压 / 拉动',
+    'Drag on the shaded solid, or type an exact distance.':'在着色实体上拖动，或输入精确距离。',
+    'Finish solid':'完成实体','Back to sketch':'返回草图','Selection properties':'选择属性',
+    'Agent flight recorder':'智能体活动记录','Standby':'待命','LIVE CAD EVENTS':'实时 CAD 事件',
+    'No feature or body selected':'未选择特征或实体','Feature properties':'特征属性',
+    'Reusable dimensions':'可复用尺寸','Enter to apply · Esc to cancel':'Enter 应用 · Esc 取消',
+    'Grid 1 mm · Angle 15°':'网格 1 mm · 角度 15°','Local kernel':'本地内核',
+    'Show guided walkthrough':'显示操作引导','Open full Help':'打开完整帮助','About PartMode':'关于 PartMode',
+    'Start a sketch.':'开始草图。','Choose':'选择','for the base plane, or choose':'作为基准面，或选择',
+    'to select a supported flat face.':'以选择支持的平面。','Draw a closed profile.':'绘制封闭轮廓。',
+    'Place a rectangle, circle, or polygon. Select it to type exact dimensions.':'放置矩形、圆或多边形。选中后可输入精确尺寸。',
+    'Make it solid.':'生成实体。','Enter the height and choose':'输入高度并选择','Every later feature appears in History.':'后续特征都会显示在“历史记录”中。',
+    'Configure it.':'配置零件。','when a design table defines named part variants.':'在设计表中定义命名零件变体。',
+    'Export it.':'导出模型。','Insert a component.':'插入组件。','Place the component.':'放置组件。',
+    'Add a mate.':'添加配合。','Check freedom.':'检查自由度。','Inspect and export.':'检查并导出。',
+    'For agents':'面向智能体','Set up hosted MCP':'设置托管 MCP','Pair local agent':'连接本地智能体',
+    'Open agent reference':'打开智能体参考','Typed access, visible authority:':'类型化访问与可见权限：',
+    'Sketching':'草图绘制','Features':'特征','Your files':'你的文件','Configurations and drawings':'配置与工程图',
+    'Keyboard and pointer':'键盘与鼠标','Cancel the current operation':'取消当前操作','Apply the current operation':'应用当前操作',
+    'Fit the part to the view':'缩放零件至视图','Delete the selected feature':'删除选中的特征',
+    'Reset keyboard shortcuts':'重置键盘快捷键','Straight answers':'常见问题','Is it really free?':'真的免费吗？',
+    'Who makes PartMode?':'PartMode 由谁开发？','Where does my design go?':'我的设计文件存放在哪里？',
+    'Privacy and cookies?':'隐私与 Cookie？','Will it replace Fusion or SolidWorks?':'它能替代 Fusion 或 SolidWorks 吗？',
+    'What runs underneath?':'底层使用什么技术？','Need the complete workflow?':'需要完整工作流程吗？',
+    'Made something worth keeping?':'完成了值得保存的设计？','PARTS CABINET':'零件库','Editable by design':'专为可编辑而设计',
+    'Search components':'搜索组件','Choose a part':'选择零件','Select a component to see its parameters and feature recipe.':'选择组件以查看参数和特征方案。',
+    'FEATURE RECIPE':'特征方案','Open editable template':'打开可编辑模板','Unfinished edit':'未完成的编辑',
+    'Finish this edit?':'完成此次编辑？','Apply the unfinished edit before continuing, discard only the draft, or keep editing.':'继续前请应用未完成的编辑、仅丢弃草稿，或继续编辑。',
+    'Keep editing':'继续编辑','Discard draft':'丢弃草稿','Apply and continue':'应用并继续',
+    'Clear this part?':'清空此零件？','The feature history and parameters will be removed. Undo can restore the cleared part.':'特征历史和参数将被移除。可通过撤销恢复已清空的零件。',
+    'Construction plane':'构造平面','EXACT PREVIEW':'精确预览','Ready to preview':'准备预览','Run exact preview':'运行精确预览',
+    'Feature name':'特征名称','Target body':'目标实体','Target planar face':'目标平面','Signed distance (mm)':'有符号距离（mm）',
+    'Replacement body':'替换实体','Replacement planar face':'替换平面','Patch-to planar face':'修补目标平面',
+    'Delete feature':'删除特征','Apply direct edit':'应用直接编辑','Part design table':'零件设计表',
+    'Control named part variants through exact parameter overrides and feature suppression states.':'通过精确参数覆盖和特征压缩状态管理命名零件变体。',
+    'No configuration':'无配置','Variants':'变体','No rows yet. Create a configuration from the part’s current values.':'暂无数据行。请使用零件当前值创建配置。',
+    'SELECTED ROW':'已选数据行','No configuration selected':'未选择配置','Activate':'激活',
+    'Configuration name':'配置名称','Parameter overrides':'参数覆盖','Unchecked values inherit the part definition.':'未勾选的值继承零件定义。',
+    'Feature suppression':'特征压缩','Inherit, include, or suppress each feature in this row.':'在此行中为每个特征选择继承、包含或压缩。',
+    'This part has no features to suppress.':'此零件没有可压缩的特征。','Save configuration':'保存配置',
+    'Design table CSV':'设计表 CSV','Export current table':'导出当前表格','Import edited table':'导入已编辑表格',
+    'Editable design table CSV':'可编辑设计表 CSV','Skip tour':'跳过引导','Your feature recipe':'你的特征方案',
+    'Recover local work':'恢复本地工作','No committed recovery states yet.':'尚无已提交的恢复状态。',
+    'Extensibility':'可扩展性','Third-party add-ins':'第三方插件','Load local add-in':'加载本地插件',
+    'No third-party add-ins are registered in this session.':'当前会话未注册第三方插件。',
+    'Drawing output':'工程图输出','Print-ready PDF':'可打印 PDF','Named projection views':'命名投影视图',
+    'New named view':'新建命名视图','Direction X,Y,Z':'方向 X、Y、Z','Add named view':'添加命名视图',
+    'Advanced · derived drawing views':'高级 · 派生工程图视图','Saved derived view':'已保存派生视图',
+    'New derived view':'新建派生视图','Kind':'类型','Full section':'全剖视图','Half section':'半剖视图',
+    'Aligned section':'旋转剖视图','Broken-out section':'局部剖视图','Detail':'局部放大视图',
+    'Auxiliary':'斜视图','Crop':'裁剪视图','Break':'断裂视图','Cutting planes':'剖切平面',
+    'Hatch angle °':'剖面线角度 °','Split axis':'分割轴','Exterior side':'外侧','Positive':'正向','Negative':'反向',
+    'Boundary':'边界','Minimum X':'最小 X','Minimum Y':'最小 Y','Magnification':'放大倍率','Cut depth mm':'剖切深度 mm',
+    'Initialize drawing set':'初始化工程图集','Add sheet':'添加图纸','Sheet':'图纸','Sheet name':'图纸名称',
+    'Format':'格式','ISO A4 landscape':'ISO A4 横向','ISO A3 landscape':'ISO A3 横向','ISO A2 landscape':'ISO A2 横向',
+    'ANSI A landscape':'ANSI A 横向','ANSI B landscape':'ANSI B 横向','DIN A4 landscape':'DIN A4 横向',
+    'DIN A3 landscape':'DIN A3 横向','Custom size':'自定义尺寸','Width mm':'宽度 mm','Height mm':'高度 mm',
+    'Exact views':'精确视图','Left':'左视图','Bottom':'底视图','Tangent edges':'相切边','Visible':'可见',
+    'Removed':'移除','Phantom line font':'假想线线型','Drawing standard and layers':'工程图标准与图层',
+    'ANSI / ASME':'ANSI / ASME','DIN':'DIN','Apply profile defaults':'应用配置默认值',
+    'Border and title block':'图框与标题栏','Visible geometry':'可见几何','Hidden geometry':'隐藏几何',
+    'Annotations and balloons':'注释与序号球标','Tables and BOM':'表格与 BOM','Line font':'线型',
+    'Apply layer':'应用图层','Custom line fonts':'自定义线型','Saved line font':'已保存线型',
+    'New custom line font':'新建自定义线型','Dash mm':'划线长度 mm','Add line font':'添加线型',
+    'Notes, balloons, revision clouds, and blocks':'注释、球标、修订云线与图块',
+    'Authored annotation':'已创建注释','New annotation':'新建注释','Note':'备注','Manual balloon':'手动球标',
+    'Revision cloud':'修订云线','Text / revision':'文字 / 修订','Sheet position X,Y mm':'图纸位置 X、Y mm',
+    'Exact view':'精确视图','Projection anchor X,Y':'投影锚点 X、Y','Cloud width,height mm':'云线宽、高 mm',
+    'Reusable block':'可复用图块','Choose a block':'选择图块','Add annotation':'添加注释',
+    'Associative placed dimensions':'关联标注尺寸','Saved dimension':'已保存尺寸','New placed dimension':'新建标注尺寸',
+    'Projected distance':'投影距离','Horizontal distance':'水平距离','Vertical distance':'垂直距离',
+    'Use two selected subshapes':'使用两个已选子形状','Persistent references':'持久化引用',
+    'Sheet label X,Y mm':'图纸标注位置 X、Y mm','Add placed dimension':'添加标注尺寸',
+    'GD&T and tolerance stacks':'几何尺寸与公差（GD&T）及公差链','Saved record':'已保存记录',
+    'New GD&T record':'新建 GD&T 记录','Datum symbol':'基准符号','Feature-control frame':'形位公差框格',
+    'Tolerance stack':'公差链','Use selected subshape':'使用选定子形状','Persistent topology reference':'持久化拓扑引用',
+    'Datum identifier / stack name':'基准标识 / 公差链名称','Characteristic':'特征项目','Straightness':'直线度',
+    'Flatness':'平面度','Circularity':'圆度','Cylindricity':'圆柱度','Profile of a line':'线轮廓度',
+    'Profile of a surface':'面轮廓度','Parallelism':'平行度','Perpendicularity':'垂直度','Angularity':'倾斜度',
+    'Circular runout':'圆跳动','Total runout':'全跳动','Tolerance mm':'公差 mm','Diameter zone':'直径公差带',
+    'Material condition':'材料状态','Regardless of feature size':'独立原则','Maximum material':'最大实体要求',
+    'Least material':'最小实体要求','Tolerance-stack terms':'公差链项','Add GD&T record':'添加 GD&T 记录',
+    'Imported model dimensions':'导入模型尺寸','New imported dimension':'新建导入尺寸','Persistent feature ID':'持久化特征 ID',
+    'Driving field':'驱动字段','Depth (h)':'深度（h）','Radius (r)':'半径（r）','Thickness (t)':'厚度（t）',
+    'Import dimension':'导入尺寸','Manufacturing callouts and symbols':'制造标注与符号',
+    'Saved symbol':'已保存符号','New manufacturing symbol':'新建制造符号','Hole callout':'孔标注',
+    'Center mark':'中心标记','Centerline':'中心线','Weld symbol':'焊接符号','Surface finish':'表面粗糙度',
+    'Hole Wizard feature IDs':'孔向导特征 ID','Size / Ra / extension':'尺寸 / Ra / 延伸',
+    'Weld type':'焊缝类型','Fillet':'角焊缝','Square groove':'I 形坡口','V groove':'V 形坡口',
+    'Plug or slot':'塞焊或槽焊','Weld side':'焊缝侧','Arrow side':'箭头侧','Other side':'另一侧',
+    'Both sides':'两侧','Surface method':'表面加工方式','Unspecified':'未指定',
+    'Material removal required':'需要去除材料','Material removal prohibited':'禁止去除材料',
+    'Surface lay':'纹理方向','None':'无','Crossed':'交叉','Multidirectional':'多方向','Circular':'圆形',
+    'Radial':'放射状','Weld tail / surface process':'焊缝尾部 / 表面处理','Reusable drawing blocks':'可复用工程图图块',
+    'Saved block':'已保存图块','Text':'文字','Width,height mm':'宽度、高度 mm',
+    'Cut lists, hole tables, weld tables, and revision tables':'切割清单、孔表、焊缝表与修订表',
+    'Saved table':'已保存表格','Associative cut list':'关联切割清单','Associative hole table':'关联孔表',
+    'Associative weld table':'关联焊缝表','Revision table':'修订表','Position X,Y mm':'位置 X、Y mm',
+    'Cut-list source':'切割清单来源','Structural members — exact length and end cuts':'结构构件 — 精确长度与端部切口',
+    'Body bounds — X/Y/Z length':'实体边界 — X/Y/Z 长度','Active structural members':'有效结构构件',
+    'Cut axis':'切割轴','Persistent body IDs':'持久化实体 ID','Persistent feature IDs':'持久化特征 ID',
+    'Revision rows':'修订行','View alignment':'视图对齐','Existing':'现有','Parent':'父项','Child':'子项',
+    'Axis':'轴','Horizontal':'水平','Vertical':'垂直','Gap mm':'间距 mm','Delete selected':'删除所选项',
+    'Sheet scale':'图纸比例','Fit to sheet at standard scale':'按标准比例适合图纸',
+    'Actor ID':'操作者 ID','Version message':'版本说明','Initialize PDM':'初始化 PDM','New branch':'新建分支',
+    'Create version':'创建版本','Branch':'分支','Check out branch':'检出分支','Version':'版本',
+    'Submit review':'提交审查','Approve':'批准','Reject':'拒绝','Return for changes':'退回修改',
+    'Release':'发布','Mark obsolete':'标记为作废','Select a starting point':'选择起点',
+    'No active body':'没有活动实体','No configuration selected':'未选择配置',
+    '1 of 4':'第 1 / 4 步','Start':'开始','Back':'上一步','Next':'下一步','Skip tour':'跳过引导',
+    'Search components':'搜索组件','Click a card to inspect its recipe':'单击卡片查看特征方案',
+    'Select a component to see its parameters and feature recipe.':'选择组件以查看参数和特征方案。',
+    'Open editable template':'打开可编辑模板','No rows yet. Create a configuration from the part’s current values.':'暂无数据行。请使用零件当前值创建配置。',
+    'The studio needs JavaScript.':'工作台需要启用 JavaScript。'
+  });
+  const EN = Object.freeze({});
+  const originalText = new WeakMap();
+  const renderedText = new WeakMap();
+  const originalAttributes = new WeakMap();
+  const renderedAttributes = new WeakMap();
+  let language = (() => {
+    try { return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'zh-CN'; }
+    catch { return 'zh-CN'; }
+  })();
+  const preserveSpace = (input, translated) => {
+    const leading = input.match(/^\s*/)?.[0] || '';
+    const trailing = input.match(/\s*$/)?.[0] || '';
     return leading + translated + trailing;
   };
-  let language = (() => {
-    try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'zh-CN'; } catch { return 'zh-CN'; }
-  })();
-  const apply = () => {
-    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    for (const node of nodes) {
-      if (!node.__partmodeOriginal) node.__partmodeOriginal = node.nodeValue;
-      const translated = translateValue(node.__partmodeOriginal, language);
-      if (node.nodeValue !== translated) node.nodeValue = translated;
+  function translate(input) {
+    if (language === 'en' || !input) return input;
+    const trimmed = input.trim();
+    if (ZH[trimmed]) return preserveSpace(input, ZH[trimmed]);
+    let match = trimmed.match(/^(\d+) (features|bodies|occurrences|mates|sketches|patterns|saved)$/i);
+    if (match) {
+      const nouns = {features:'个特征',bodies:'个实体',occurrences:'个组件实例',mates:'个配合',sketches:'个草图',patterns:'个阵列',saved:'项已保存'};
+      return preserveSpace(input, match[1] + ' ' + nouns[match[2].toLowerCase()]);
     }
-    document.querySelectorAll('[title],[aria-label],[placeholder]').forEach((el) => {
-      for (const attr of ['title','aria-label','placeholder']) {
-        if (!el.hasAttribute(attr)) continue;
-        const marker = 'partmodeOriginal' + attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-        if (!el.dataset[marker]) el.dataset[marker] = el.getAttribute(attr);
-        el.setAttribute(attr, translateValue(el.dataset[marker], language));
+    return input;
+  }
+  function translateTextNode(node) {
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    else if (node.nodeValue !== renderedText.get(node)) originalText.set(node, node.nodeValue);
+    const result = translate(originalText.get(node));
+    if (node.nodeValue !== result) node.nodeValue = result;
+    renderedText.set(node, result);
+  }
+  function translateElementAttributes(element) {
+    if (!originalAttributes.has(element)) originalAttributes.set(element, new Map());
+    if (!renderedAttributes.has(element)) renderedAttributes.set(element, new Map());
+    const originals = originalAttributes.get(element);
+    const rendered = renderedAttributes.get(element);
+    for (const name of ['title','aria-label','placeholder']) {
+      if (!element.hasAttribute(name)) continue;
+      const current = element.getAttribute(name);
+      if (!originals.has(name) || current !== rendered.get(name)) originals.set(name, current);
+      const result = translate(originals.get(name));
+      if (current !== result) element.setAttribute(name, result);
+      rendered.set(name, result);
+    }
+  }
+  function apply(root = document) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('script,style,noscript,code,pre,[data-no-translate]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
       }
     });
-    const toggle = document.getElementById('pm-language-toggle');
-    if (toggle) {
-      toggle.textContent = language === 'zh-CN' ? 'EN' : '中文';
-      toggle.title = language === 'zh-CN' ? 'Switch to English' : '切换到简体中文';
-      toggle.setAttribute('aria-label', toggle.title);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(translateTextNode);
+    if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
+    root.querySelectorAll?.('[title],[aria-label],[placeholder]').forEach(translateElementAttributes);
+    document.documentElement.lang = language;
+    const button = document.getElementById('pm-language-toggle');
+    if (button) {
+      button.textContent = language === 'zh-CN' ? 'EN' : '中文';
+      button.title = language === 'zh-CN' ? 'Switch to English' : '切换到简体中文';
+      button.setAttribute('aria-label', button.title);
     }
-  };
-  const install = () => {
+  }
+  function installToggle() {
     const actions = document.querySelector('.ws-app-actions');
     if (!actions || document.getElementById('pm-language-toggle')) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.id = 'pm-language-toggle';
-    button.className = 'ws-quick-btn';
-    button.style.minWidth = '42px';
-    button.style.fontWeight = '700';
+    button.className = 'ws-quick-btn pm-language-toggle';
+    button.textContent = 'EN';
+    button.setAttribute('data-no-translate', '');
     button.addEventListener('click', () => {
       language = language === 'zh-CN' ? 'en' : 'zh-CN';
-      try { localStorage.setItem(KEY, language); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, language); } catch {}
       apply();
     });
     actions.insertBefore(button, actions.firstChild);
+  }
+  function start() {
+    installToggle();
     apply();
-  };
-  const start = () => {
-    install();
-    apply();
-    new MutationObserver(() => {
-      install();
-      apply();
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        if (record.type === 'characterData') translateTextNode(record.target);
+        else {
+          for (const node of record.addedNodes) {
+            if (node.nodeType === Node.TEXT_NODE) translateTextNode(node);
+            else if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+          }
+        }
+      }
+      installToggle();
+    });
+    observer.observe(document.body, { childList:true, subtree:true, characterData:true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once:true });
   else start();
 })();
