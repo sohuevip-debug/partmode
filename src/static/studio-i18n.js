@@ -491,6 +491,20 @@
     ,'Initialize PDM':'初始化 PDM','Create version':'创建版本','Submit review':'提交审查'
     ,'Approve':'批准','Reject':'拒绝','Release':'发布','Mark obsolete':'标记为作废'
 
+    // User-facing labels for enum values in the CAD command registry.
+    'new-body':'新建实体','add':'添加','subtract':'减去','intersect':'相交','none':'无','linear':'线性','circular':'圆形',
+    'offset':'偏移','angle':'角度','three-point':'三点','point-normal':'点和法向','midplane':'中间平面','curve-normal':'曲线法向',
+    'projected':'投影','composite':'复合','helix':'螺旋线','right':'右旋 / 右侧','left':'左旋 / 左侧','spline':'样条曲线',
+    'polyline':'多段线','free':'自由','tangent':'相切','curvature':'曲率连续','path-normal':'沿路径法向','minimum-twist':'最小扭转',
+    'fixed':'固定','reference':'参考','guide':'引导','linked':'关联','union':'合并','full':'完整','spacing':'间距','extent':'范围',
+    'equal':'等距','table':'表格','points':'点','fill':'填充','rotate':'旋转','preserve':'保持','alternating':'交替',
+    'square':'方形','triangular':'三角形','cut':'切除','hole':'孔','plane':'平面','quarter':'四分之一','box':'包围盒',
+    'bounding-box':'包围盒','minimum-clearance':'最小间隙','clearance':'间隙','tapped':'螺纹孔','counterbore':'沉孔','countersink':'沉头孔',
+    'cosmetic':'装饰性','modeled':'实体建模','external':'外螺纹','internal':'内螺纹','fraction':'比例','up':'向上','down':'向下',
+    'trim':'修剪','extend':'延伸','trim-extend':'修剪 / 延伸','corner':'拐角','gusset':'加劲板','end-cap':'端盖',
+    'start':'起点','end':'终点','miter':'斜接','cope':'切口','full-profile':'全轮廓','one-pitch-taper':'单螺距锥度',
+    'structural-member':'结构构件','body-axis':'实体轴向','cut-list':'切割清单','x':'X 轴','y':'Y 轴','z':'Z 轴',
+    'base-flange':'基体法兰','edge-flange':'边线法兰','square-groove':'方形坡口','v-groove':'V 形坡口'
   });
   const EN = Object.freeze({});
   const originalText = new WeakMap();
