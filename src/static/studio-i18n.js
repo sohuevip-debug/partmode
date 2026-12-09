@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'partmode.ui.language';
+  const ORIGINAL_DOCUMENT_TITLE = document.title;
   const ZH = Object.freeze({
     'Application bar':'应用栏','Current document':'当前文档','Edit history':'编辑历史','Project and export':'项目与导出',
     'Template library':'模板库','Configurations':'配置','Save':'保存','Open':'打开','Recover':'恢复','Clear':'清空',
@@ -304,7 +305,7 @@
     if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
     root.querySelectorAll?.('[title],[aria-label],[placeholder]').forEach(translateElementAttributes);
     document.documentElement.lang = language;
-    if (document.title) document.title = translate(document.title);
+    if (ORIGINAL_DOCUMENT_TITLE) document.title = language === 'en' ? ORIGINAL_DOCUMENT_TITLE : translate(ORIGINAL_DOCUMENT_TITLE);
     const button = document.getElementById('pm-language-toggle');
     if (button) {
       button.textContent = language === 'zh-CN' ? 'EN' : '中文';
