@@ -34,6 +34,7 @@ const STATIC_FILES = Object.freeze([
   'partmode-mark.svg',
   'privacy.css',
   'privacy.js',
+  'studio-i18n.js',
   'studio-agent-service.js',
   'studio-addin-api.js',
   'studio-advanced-fillet.js',
