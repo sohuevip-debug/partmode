@@ -788,7 +788,7 @@
       ['Could not update scene: ', '无法更新场景：'],
       ['Add-in load failed: ', '插件加载失败：'],
       ['Add-in action failed: ', '插件操作失败：'],
-      ['PDM action failed: ', 'PDM 操作失败：']
+      ['PDM action failed: ', 'PDM 操作失败：'],
       ['Could not import STEP: ', '无法导入 STEP：'],
       ['Drawing view failed: ', '工程图视图生成失败：'],
       ['Derived drawing view failed: ', '派生工程图视图生成失败：'],
@@ -796,7 +796,17 @@
       ['Boolean not applied: ', '未应用布尔操作：'],
       ['Dimension not changed: ', '尺寸未更改：'],
       ['Constraint not deleted: ', '未删除约束：'],
-      ['Not a usable value: ', '数值无效：']
+      ['Not a usable value: ', '数值无效：'],
+      ['Cannot reorder history: ', '无法重新排序历史记录：'],
+      ['Configurations are unavailable: ', '配置功能不可用：'],
+      ['Resolve the reusable sketch before applying — ', '应用前请先解决可复用草图问题 — '],
+      ['Press / Pull preview unavailable: ', '按压/拉动预览不可用：'],
+      ['Projected ', '已投影：'],
+      ['DXF R12 profile imported as constraint-native sketch “', 'DXF R12 轮廓已导入为原生约束草图“'],
+      ['DXF R12 drawing exported (', 'DXF R12 工程图已导出（'],
+      ['There is already a parameter called "', '已存在名为“'],
+      ['Radius: ', '半径：'],
+      ['Walls: ', '壁厚：']
     ];
     for (const [prefix, translatedPrefix] of prefixes) {
       if (trimmed.startsWith(prefix)) return preserveSpace(input, translatedPrefix + trimmed.slice(prefix.length));
