@@ -1005,7 +1005,22 @@
       ['DXF R12 drawing exported (', 'DXF R12 工程图已导出（'],
       ['There is already a parameter called "', '已存在名为“'],
       ['Radius: ', '半径：'],
-      ['Walls: ', '壁厚：']
+      ['Walls: ', '壁厚：'],
+      ['Could not delete saved view state: ', '无法删除已保存的视图状态：'],
+      ['Saved scene settings are invalid: ', '已保存的场景设置无效：'],
+      ['Selection filter: ', '选择过滤器：'],
+      ['Mouse gesture: ', '鼠标手势：'],
+      ['Selected feature: ', '已选择特征：'],
+      ['Selected component occurrence: ', '已选择组件实例：'],
+      ['Point anchor not changed: ', '点锚定未更改：'],
+      ['Points not merged: ', '点未合并：'],
+      ['The CAD kernel could not restart. Reload to retry: ', 'CAD 几何内核无法重新启动。请重新加载后重试：'],
+      ['Could not delete saved view state: ', '无法删除已保存的视图状态：'],
+      ['CFG · ', '配置 · '],
+      ['Segment ', '线段 '],
+      ['90-degree bend · thickness ', '90 度折弯 · 板厚 '],
+      ['Missing structural member · ', '缺少结构构件 · '],
+      ['Exact target · body ', '精确目标 · 实体 ']
     ];
     for (const [prefix, translatedPrefix] of prefixes) {
       if (trimmed.startsWith(prefix)) return preserveSpace(input, translatedPrefix + trimmed.slice(prefix.length));
