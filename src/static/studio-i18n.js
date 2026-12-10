@@ -655,6 +655,10 @@
     "Draw at least one shape.":"请至少绘制一个图形。",
     "Closed profile recognised — the region is ready to Press / Pull.":"已识别封闭轮廓，该区域可以进行按压 / 拉动。",
     "Polygon needs at least three points — click them, then double-click to close.":"多边形至少需要三个点，请依次单击各点，然后双击闭合。",
+    "This detached canvas result is not part of the document until the exact preview is committed.":"此分离画布结果在精确预览提交前不会写入文档。",
+    "The document remains unchanged until this exact preview is committed.":"在提交此精确预览之前，文档保持不变。",
+    "Confirmation is required for this destructive change.":"此破坏性更改需要确认。",
+    "Thread is available in a part document.":"螺纹功能仅适用于零件文档。",
   });
   const EN = Object.freeze({});
   const originalText = new WeakMap();
@@ -688,8 +692,13 @@
     }
 
     match = trimmed.match(/^(\d+) created · (\d+) updated · (\d+) deleted\.(.*)$/s);
-    if (match) return preserveSpace(input,
-      match[1] + ' 项已创建 · ' + match[2] + ' 项已更新 · ' + match[3] + ' 项已删除。' + match[4]);
+    if (match) {
+      const tail = match[4];
+      const translatedTail = ZH[tail.trim()];
+      return preserveSpace(input,
+        match[1] + ' 项已创建 · ' + match[2] + ' 项已更新 · ' + match[3] + ' 项已删除。' +
+        (translatedTail ? preserveSpace(tail, translatedTail) : tail));
+    }
 
     match = trimmed.match(/^Active branch: (.+) · head (.+) · (\d+) immutable versions?$/);
     if (match) return preserveSpace(input,
@@ -747,6 +756,15 @@
     }
 
     const prefixes = [
+      ['Recovered ', '已恢复：'],
+      ['Selected ', '已选择：'],
+      ['Activated ', '已激活：'],
+      ['Undid: ', '已撤销：'],
+      ['Redid: ', '已重做：'],
+      ['Project revision ', '项目修订版本 '],
+      ['Saved view orientation ', '已保存视图方向 '],
+      ['Saved display state ', '已保存显示状态 '],
+      ['Deleted saved ', '已删除已保存的 '],
       ['Could not open Structural member: ', '无法打开结构构件：'],
       ['Could not open Sheet metal: ', '无法打开钣金工具：'],
       ['Could not open Structural treatment: ', '无法打开结构处理工具：'],
