@@ -614,11 +614,42 @@
     if (language === 'en' || !input) return input;
     const trimmed = input.trim();
     if (ZH[trimmed]) return preserveSpace(input, ZH[trimmed]);
-    let match = trimmed.match(/^(\d+) (features|bodies|occurrences|mates|sketches|patterns|saved)$/i);
+
+    // Translate only fixed UI scaffolding in dynamic strings. Names, IDs,
+    // measurements, diagnostic payloads and user-authored values stay intact.
+    let match = trimmed.match(/^(\d+)\s+(features?|bodies?|occurrences?|mates?|sketches?|patterns?|saved)$/i);
     if (match) {
-      const nouns = {features:'个特征',bodies:'个实体',occurrences:'个组件实例',mates:'个配合',sketches:'个草图',patterns:'个阵列',saved:'项已保存'};
+      const nouns = {
+        feature:'个特征',features:'个特征',body:'个实体',bodies:'个实体',
+        occurrence:'个组件实例',occurrences:'个组件实例',mate:'个配合',mates:'个配合',
+        sketch:'个草图',sketches:'个草图',pattern:'个阵列',patterns:'个阵列',saved:'项已保存'
+      };
       return preserveSpace(input, match[1] + ' ' + nouns[match[2].toLowerCase()]);
     }
+
+    match = trimmed.match(/^(\d+) created · (\d+) updated · (\d+) deleted\.(.*)$/s);
+    if (match) return preserveSpace(input,
+      match[1] + ' 项已创建 · ' + match[2] + ' 项已更新 · ' + match[3] + ' 项已删除。' + match[4]);
+
+    match = trimmed.match(/^Active branch: (.+) · head (.+) · (\d+) immutable versions?$/);
+    if (match) return preserveSpace(input,
+      '活动分支：' + match[1] + ' · 头版本 ' + match[2] + ' · ' + match[3] + ' 个不可变版本');
+
+    match = trimmed.match(/^Segment (\d+):(.*)$/s);
+    if (match) return preserveSpace(input, '线段 ' + match[1] + '：' + match[2]);
+
+    match = trimmed.match(/^(\d+) exact profile edges · area (.+)$/);
+    if (match) return preserveSpace(input, match[1] + ' 条精确型材边 · 面积 ' + match[2]);
+
+    match = trimmed.match(/^90-degree bend · thickness (.+) mm · exact bend allowance (.+)$/);
+    if (match) return preserveSpace(input, '90 度折弯 · 板厚 ' + match[1] + ' mm · 精确折弯展开量 ' + match[2]);
+
+    match = trimmed.match(/^Flat sheet · one exact prism of the closed profile · thickness (.+) mm$/);
+    if (match) return preserveSpace(input, '平板 · 封闭轮廓的单个精确棱柱 · 板厚 ' + match[1] + ' mm');
+
+    match = trimmed.match(/^(.+) wants to connect$/);
+    if (match) return preserveSpace(input, match[1] + ' 请求连接');
+
     return input;
   }
   function translateTextNode(node) {
