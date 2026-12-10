@@ -489,7 +489,7 @@
     ,'Activate':'激活','Configuration name':'配置名称','Parameter overrides':'参数覆盖'
     ,'Feature suppression':'特征压缩','Save configuration':'保存配置','Branch':'分支','Version':'版本'
     ,'Initialize PDM':'初始化 PDM','Create version':'创建版本','Submit review':'提交审查'
-    ,'Approve':'批准','Reject':'拒绝','Release':'发布','Mark obsolete':'标记为作废'
+    ,'Approve':'批准','Reject':'拒绝','Release':'发布','Mark obsolete':'标记为作废',
 
     // User-facing labels for enum values in the CAD command registry.
     'new-body':'新建实体','add':'添加','subtract':'减去','intersect':'相交','none':'无','linear':'线性','circular':'圆形',
@@ -504,7 +504,7 @@
     'trim':'修剪','extend':'延伸','trim-extend':'修剪 / 延伸','corner':'拐角','gusset':'加劲板','end-cap':'端盖',
     'start':'起点','end':'终点','miter':'斜接','cope':'切口','full-profile':'全轮廓','one-pitch-taper':'单螺距锥度',
     'structural-member':'结构构件','body-axis':'实体轴向','cut-list':'切割清单','x':'X 轴','y':'Y 轴','z':'Z 轴',
-    'base-flange':'基体法兰','edge-flange':'边线法兰','square-groove':'方形坡口','v-groove':'V 形坡口'
+    'base-flange':'基体法兰','edge-flange':'边线法兰','square-groove':'方形坡口','v-groove':'V 形坡口',
     'curve':'曲线','mirror':'镜像','sketch':'草图','variable':'可变','channel':'槽钢','i-section':'工字钢','tee':'T 型钢',
     'rectangular-bar':'矩形钢','equal-angle':'等边角钢','top-left':'左上','top-center':'顶部居中','top-right':'右上',
     'middle-left':'左侧居中','center':'中心','middle-right':'右侧居中','bottom-left':'左下','bottom-center':'底部居中','bottom-right':'右下',
@@ -512,7 +512,7 @@
     'angle-30x30x3':'角钢 30×30×3','angle-40x40x4':'角钢 40×40×4','angle-50x50x5':'角钢 50×50×5',
     'channel-50x25x4':'槽钢 50×25×4','channel-80x40x5':'槽钢 80×40×5','channel-100x50x6':'槽钢 100×50×6',
     'i-80x40x5':'工字钢 80×40×5','i-100x50x6':'工字钢 100×50×6','i-120x60x6':'工字钢 120×60×6',
-    'tee-50x40x5':'T 型钢 50×40×5','tee-70x50x6':'T 型钢 70×50×6','tee-90x60x6':'T 型钢 90×60×6'
+    'tee-50x40x5':'T 型钢 50×40×5','tee-70x50x6':'T 型钢 70×50×6','tee-90x60x6':'T 型钢 90×60×6',
     // Common validation and command-state feedback shown by the studio.
     'Full screen is not available in this browser.':'此浏览器不支持全屏模式。',
     'Kernel ready.':'几何内核已就绪。','Display meshing failed.':'显示网格生成失败。',
@@ -554,7 +554,7 @@
     'Unsupported CAD export format.':'不支持此 CAD 导出格式。',
     'Add a feature or visible component body first.':'请先添加特征或可见的组件实体。',
     'Captured two persistent topology references for the placed dimension.':'已为标注尺寸捕获两个持久化拓扑引用。',
-    'Captured one persistent topology reference for the GD&T record.':'已为 GD&T 记录捕获一个持久化拓扑引用。'
+    'Captured one persistent topology reference for the GD&T record.':'已为 GD&T 记录捕获一个持久化拓扑引用。',
     // Feature tree, inspector, selection and contextual status labels.
     'Assembly occurrences':'装配实例','Active body':'活动实体','Body properties':'实体属性','Mate properties':'配合属性',
     'Pattern occurrence':'阵列实例','Linked generated occurrence':'关联生成实例','Source':'源对象','Occurrences':'组件实例',
@@ -573,7 +573,7 @@
     'No feature or body selected':'未选择特征或实体','Selection properties':'选择属性','Feature properties':'特征属性',
     'Assembly display modes require an assembly document.':'装配显示模式需要装配文档。',
     'The selected feature is not a structural member.':'所选特征不是结构构件。','The selected feature is not a sheet-metal flange.':'所选特征不是钣金法兰。',
-    'The selected feature is not a weld bead.':'所选特征不是焊缝。','The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。'
+    'The selected feature is not a weld bead.':'所选特征不是焊缝。','The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。',
     // Feature-history names and viewport interaction labels.
     'Extrude':'拉伸','Revolve':'旋转','Fillet':'圆角','Chamfer':'倒角','Shell':'抽壳','Boolean':'布尔运算',
     'Transform':'变换','Split':'分割','Independent B-rep':'独立边界表示','Direct edit':'直接编辑','Feature':'特征',
@@ -594,7 +594,7 @@
     'Assembly occurrences':'装配实例','Pattern occurrence':'阵列实例','Body properties':'实体属性','Mate properties':'配合属性',
     'Fully defined':'完全约束','Solving…':'正在求解…','Conflict':'冲突','Part document required':'需要零件文档',
     'Authored inputs':'输入参数','Repair path':'修复建议','Agent transaction':'智能体事务',
-    'No other saved parts yet':'暂无其他已保存零件','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。'
+    'No other saved parts yet':'暂无其他已保存零件','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
     "Studio is still starting — try Recover again in a moment.":"工作台仍在启动，请稍后重试恢复。",
     "The studio failed to load. Check your connection and reload.":"工作台加载失败。请检查网络连接并重新加载。",
     "The CAD kernel could not restart. Reload to retry: ":"CAD 几何内核无法重启。请重新加载后重试：",
@@ -831,7 +831,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(translateTextNode);
     if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
-    root.querySelectorAll?.('[title],[aria-label],[placeholder]').forEach(translateElementAttributes);
+    root.querySelectorAll?.('[title],[aria-label],[placeholder],[value]').forEach(translateElementAttributes);
     document.documentElement.lang = language;
     if (ORIGINAL_DOCUMENT_TITLE) document.title = language === 'en' ? ORIGINAL_DOCUMENT_TITLE : translate(ORIGINAL_DOCUMENT_TITLE);
     const button = document.getElementById('pm-language-toggle');
