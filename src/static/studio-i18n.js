@@ -638,7 +638,27 @@
     "Save a section view before using Shift+S.":"使用 Shift+S 前，请先保存剖视图。",
     "Select an editable feature or mate before using Edit.":"使用编辑功能前，请选择可编辑特征或配合。",
     "Select a feature, body, component, or mate before using Suppress.":"使用压缩功能前，请选择特征、实体、组件或配合。",
-    "Restored your part — rebuilding…":"已恢复零件，正在重新构建…",});
+    "Restored your part — rebuilding…":"已恢复零件，正在重新构建…",    "Principal axes and coordinate points remain selectable references; editable planes, coordinate systems, and points on curves use their typed commands.": "主轴和坐标点仍可作为可选参考；可编辑平面、坐标系及曲线上的点请使用对应类型的命令。",
+    "Linked profile selected. Use Edit sketch members for geometry, or the inspector for feature depth.": "已选择关联轮廓。请使用“编辑草图成员”修改几何，或在属性检查器中修改特征深度。",
+    "A feature is failing (marked red) — fix or delete it first, so the exported file matches your design.": "有特征处于失败状态（标记为红色），请先修复或删除，以确保导出文件与设计一致。",
+    "Click the opposite corner a little further away (1 mm minimum).": "请将对角点放得更远一些（至少 1 mm）。",
+    "Press / Pull drag reached the 0.5 to 10,000 mm range.": "按压/拉动距离已达到 0.5 至 10,000 mm 的范围限制。",
+    "Placement-related members use the full reusable-sketch solve. Edit their dimensions or relations in the manager instead of dragging them.": "定位关联构件使用完整的可复用草图求解。请在管理器中编辑尺寸或关系，不要直接拖动。",
+    "Mirror · click a line to use as the axis.": "镜像 · 单击一条直线作为镜像轴。",
+    "That is the axis — click the geometry you want mirrored.": "已选中镜像轴，请单击要镜像的几何图元。",
+    "Already mirrored — click another entity, or switch tools to finish.": "该图元已镜像，请选择其他图元，或切换工具结束操作。",
+    "Offset · click the line, arc, or circle to offset.": "偏移 · 单击要偏移的直线、圆弧或圆。",
+    "That offset collapses the geometry — click a little further out.": "该偏移距离会使几何塌缩，请将位置稍微移远一些。",
+    "Trim · click the span you want removed.": "修剪 · 单击要删除的线段部分。",
+    "Click the edge of the circle away from the centre (0.5 mm minimum radius).": "请在远离圆心的位置单击圆边（半径至少为 0.5 mm）。",
+    "That edge has no persistent identity yet, so PartMode will not create a feature that could silently retarget.": "该边尚无持久拓扑标识，因此 PartMode 不会创建可能在后续操作中静默重定向的特征。",
+    "That face has no persistent identity yet, so PartMode will not create a shell that could silently retarget.": "该面尚无持久拓扑标识，因此 PartMode 不会创建可能在后续操作中静默重定向的抽壳特征。",
+    "That face has no persistent identity yet, so PartMode will not attach a sketch that could silently move after an edit.": "该面尚无持久拓扑标识，因此 PartMode 不会附着可能在编辑后静默移动的草图。",
+    "Select a body or direct component before using Isolate.": "使用隔离前，请先选择实体或直接组件。",
+    "Select a body or direct component before using Hide.": "使用隐藏前，请先选择实体或直接组件。",
+    "Build or select a target body before creating a Cut.": "创建切除前，请先构建或选择目标实体。",
+    "Your saved project could not be opened by this build, so PartMode left it untouched. Use Open or Recover, or explicitly start another project.": "当前版本无法打开已保存的项目，因此 PartMode 未对其进行修改。请使用“打开”或“恢复”，或明确创建另一个项目。",
+});
   const EN = Object.freeze({});
   const originalText = new WeakMap();
   const renderedText = new WeakMap();
