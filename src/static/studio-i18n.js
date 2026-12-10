@@ -710,6 +710,42 @@
     match = trimmed.match(/^(.+) wants to connect$/);
     if (match) return preserveSpace(input, match[1] + ' 请求连接');
 
+    // Transaction summaries are generated from operation metadata. Translate
+    // the action grammar while preserving authored names and parameter values.
+    const transactionPatterns = [
+      [/^Create parameter (.+) = (.+)$/, (m) => '创建参数 ' + m[1] + ' = ' + m[2]],
+      [/^Rename (.+) to (.+) and set it to (.+)$/, (m) => '将 ' + m[1] + ' 重命名为 ' + m[2] + '，并将其值设为 ' + m[3]],
+      [/^Rename (.+) to (.+)$/, (m) => '将 ' + m[1] + ' 重命名为 ' + m[2]],
+      [/^Set (.+) = (.+)$/, (m) => '设置 ' + m[1] + ' = ' + m[2]],
+      [/^Delete parameter (.+)$/, (m) => '删除参数 ' + m[1]],
+      [/^Move (.+) before (.+)$/, (m) => '将 ' + m[1] + ' 移动到 ' + m[2] + ' 之前'],
+      [/^Move (.+) to the end of history$/, (m) => '将 ' + m[1] + ' 移动到历史记录末尾'],
+      [/^Roll back after (.+)$/, (m) => '回滚到 ' + m[1] + ' 之后'],
+      [/^Delete (.+) and dependent structure$/, (m) => '删除 ' + m[1] + ' 及其依赖结构'],
+      [/^Delete (.+) and dependent assembly structure$/, (m) => '删除 ' + m[1] + ' 及其依赖装配结构'],
+      [/^Activate (.+)$/, (m) => '激活 ' + m[1]],
+      [/^Set (.+) spacing to (.+) mm$/, (m) => '将 ' + m[1] + ' 间距设为 ' + m[2] + ' mm'],
+      [/^(Show|Hide) (.+) and set skipped occurrences to (.+)$/, (m) => (m[1] === 'Show' ? '显示 ' : '隐藏 ') + m[2] + '，并将跳过的实例设为 ' + m[3]],
+      [/^(Show|Hide) (.+)$/, (m) => (m[1] === 'Show' ? '显示 ' : '隐藏 ') + m[2]],
+      [/^Set (.+) skipped occurrences to (.+)$/, (m) => '将 ' + m[1] + ' 跳过的实例设为 ' + m[2]],
+      [/^Update (.+)$/, (m) => '更新 ' + m[1]],
+      [/^Dissolve (.+) into (\d+) independent exact bodies$/, (m) => '将 ' + m[1] + ' 解散为 ' + m[2] + ' 个独立精确实体'],
+      [/^Make (.+) occurrence (\d+) independent$/, (m) => '将 ' + m[1] + ' 的第 ' + m[2] + ' 个实例转为独立实例'],
+      [/^Make (.+) the active body$/, (m) => '将 ' + m[1] + ' 设为活动实体'],
+      [/^(Suppress|Restore) (.+)$/, (m) => (m[1] === 'Suppress' ? '压缩 ' : '恢复 ') + m[2]],
+      [/^Delete (.+)$/, (m) => '删除 ' + m[1]],
+      [/^Subtract (.+) from (.+)$/, (m) => '从 ' + m[2] + ' 中减去 ' + m[1]],
+      [/^Intersect (.+) with (.+)$/, (m) => '使 ' + m[1] + ' 与 ' + m[2] + ' 相交'],
+      [/^Union (.+) with (.+)$/, (m) => '合并 ' + m[1] + ' 与 ' + m[2]],
+      [/^Set (.+) pattern to (\d+) occurrences · centre (.+)$/, (m) => '将 ' + m[1] + ' 阵列设为 ' + m[2] + ' 个实例 · 中心 ' + m[3]],
+      [/^Set (.+) pattern to (\d+) occurrences · spacing (.+)$/, (m) => '将 ' + m[1] + ' 阵列设为 ' + m[2] + ' 个实例 · 间距 ' + m[3]],
+      [/^Create through-all assembly (.+) (.+) on (\d+) target bodies$/, (m) => '在 ' + m[3] + ' 个目标实体上创建贯穿式装配 ' + m[1] + ' ' + m[2]]
+    ];
+    for (const [pattern, render] of transactionPatterns) {
+      const transactionMatch = trimmed.match(pattern);
+      if (transactionMatch) return preserveSpace(input, render(transactionMatch));
+    }
+
     const prefixes = [
       ['Could not open Structural member: ', '无法打开结构构件：'],
       ['Could not open Sheet metal: ', '无法打开钣金工具：'],
