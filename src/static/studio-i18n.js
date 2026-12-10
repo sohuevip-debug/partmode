@@ -555,6 +555,25 @@
     'Add a feature or visible component body first.':'请先添加特征或可见的组件实体。',
     'Captured two persistent topology references for the placed dimension.':'已为标注尺寸捕获两个持久化拓扑引用。',
     'Captured one persistent topology reference for the GD&T record.':'已为 GD&T 记录捕获一个持久化拓扑引用。'
+    // Feature tree, inspector, selection and contextual status labels.
+    'Assembly occurrences':'装配实例','Active body':'活动实体','Body properties':'实体属性','Mate properties':'配合属性',
+    'Pattern occurrence':'阵列实例','Linked generated occurrence':'关联生成实例','Source':'源对象','Occurrences':'组件实例',
+    'References':'引用','FAILED · last valid body remains visible':'失败 · 仍显示上一个有效实体','Active: ':'活动实体：',
+    'Fully defined':'完全约束','Solving…':'正在求解…','Conflict':'冲突','DOF remaining':'个自由度剩余',
+    'Part document required':'需要零件文档','No active body':'没有活动实体','Authored inputs':'输入参数','Repair path':'修复建议',
+    'Agent transaction':'智能体事务','Review the exact validated document operations below. The editable project remains unchanged until Apply.':'请检查下方已验证的文档操作。点击“应用”前，可编辑项目不会发生更改。',
+    'No other saved parts yet':'暂无其他已保存零件','Local parts unavailable':'本地零件不可用',
+    'No persistently named planar faces are available':'没有可用的持久命名平面','PartMode local agent bridge':'PartMode 本地智能体桥接',
+    'No drawing set is initialized. PDF output uses one temporary A4 sheet.':'尚未初始化工程图集。PDF 输出将使用临时 A4 图纸。',
+    'The first solid feature creates a body.':'第一个实体特征将创建一个实体。','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
+    'No persistently named planar faces are available':'没有可用的持久命名平面','No authored alignment':'尚无已创建的对齐关系',
+    'Linked generated occurrence':'关联生成实例','Independent B-rep':'独立边界表示','Fillet weld bead':'角焊缝','Direct edit':'直接编辑',
+    'Boolean':'布尔运算','Loft':'放样','Sweep':'扫掠','Mate':'配合','Assembly':'装配','Cut':'切除',
+    'Sketch plane':'草图平面','Constraint type':'约束类型','Add constraint':'添加约束','Reference only':'仅作参考',
+    'No feature or body selected':'未选择特征或实体','Selection properties':'选择属性','Feature properties':'特征属性',
+    'Assembly display modes require an assembly document.':'装配显示模式需要装配文档。',
+    'The selected feature is not a structural member.':'所选特征不是结构构件。','The selected feature is not a sheet-metal flange.':'所选特征不是钣金法兰。',
+    'The selected feature is not a weld bead.':'所选特征不是焊缝。','The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。'
   });
   const EN = Object.freeze({});
   const originalText = new WeakMap();
