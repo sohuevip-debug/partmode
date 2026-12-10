@@ -32,8 +32,7 @@
     'Awaiting structured CAD events…':'等待 CAD 事件…','PartMode home':'PartMode 首页','Undo (Ctrl+Z)':'撤销（Ctrl+Z）',
     'Redo (Ctrl+Shift+Z)':'重做（Ctrl+Shift+Z）','Sign in or create account':'登录或创建账户',
     'Extrude a closed profile':'拉伸封闭轮廓','Remove material with a profile':'使用轮廓切除材料',
-    'Revolve a profile around its axis':'将轮廓绕轴旋转','Fillet edge':'边圆角','Chamfer edge':'倒角',
-    'Create':'创建','Modeling':'建模','Hole Wizard':'孔向导','Thread':'螺纹','Structural member':'结构构件',
+    'Revolve a profile around its axis':'将轮廓绕轴旋转','Modeling':'建模','Hole Wizard':'孔向导','Thread':'螺纹','Structural member':'结构构件',
     'Structural treatment':'结构处理','Weld bead':'焊缝','Sheet metal':'钣金','Solid editing':'实体编辑',
     'Split body':'分割实体','Direct Push/Pull':'直接推拉','Replace Face':'替换面','Delete Face':'删除面',
     'Reference':'参考','Plane':'基准面','Coordinates':'坐标','Curve point':'曲线点','Reference curve':'参考曲线',
@@ -51,7 +50,7 @@
     'Width':'宽度','Symmetry':'对称','Linear coupler':'线性耦合','Limit distance':'距离限制','Limit angle':'角度限制',
     'Mechanical mates':'机械配合','Gear':'齿轮','Hinge':'铰链','Context':'上下文','Edit component':'编辑组件',
     'Return to assembly':'返回装配','Component pattern':'组件阵列','Inspect':'检查','Section':'剖切','Explode':'爆炸视图',
-    'Axial stages':'轴向阶段','Save measure':'保存测量','Measurements':'测量','Clearance':'间隙','Interference':'干涉',
+    'Axial stages':'轴向阶段','Save measure':'保存测量','Clearance':'间隙','Interference':'干涉',
     'Shaded + edges':'着色 + 边线','Wireframe':'线框','Hidden line':'隐藏线','Ghost':'幽灵显示','Fit assembly':'缩放至装配',
     'Assembly STEP':'装配 STEP','Named views':'命名视图','Top':'顶视','Front':'前视','Right':'右视',
     'Saved view state':'已保存视图状态','Name':'名称','Save orientation':'保存方向','Save display':'保存显示状态',
@@ -181,11 +180,7 @@
     'Create version':'创建版本','Branch':'分支','Check out branch':'检出分支','Version':'版本',
     'Submit review':'提交审查','Approve':'批准','Reject':'拒绝','Return for changes':'退回修改',
     'Release':'发布','Mark obsolete':'标记为作废','Select a starting point':'选择起点',
-    'No active body':'没有活动实体','No configuration selected':'未选择配置',
-    '1 of 4':'第 1 / 4 步','Start':'开始','Back':'上一步','Next':'下一步','Skip tour':'跳过引导',
-    'Search components':'搜索组件','Click a card to inspect its recipe':'单击卡片查看特征方案',
-    'Select a component to see its parameters and feature recipe.':'选择组件以查看参数和特征方案。',
-    'Open editable template':'打开可编辑模板','No rows yet. Create a configuration from the part’s current values.':'暂无数据行。请使用零件当前值创建配置。',
+    '1 of 4':'第 1 / 4 步','Back':'上一步','Next':'下一步','Click a card to inspect its recipe':'单击卡片查看特征方案',
     "Component occurrence":"组件实例",
     "Handle mode":"操纵手柄模式",
     "Handle snap":"操纵手柄捕捉",
@@ -272,7 +267,6 @@
     "End scale":"末端缩放",
     "Reference direction":"参考方向",
     "Revolve name":"旋转特征名称",
-    "Axis":"轴",
     "Sweep angle":"旋转角度",
     "Start angle":"起始角度",
     "Symmetric":"对称",
@@ -426,7 +420,6 @@
     "Cut-list name":"切割清单名称",
     "Sheet position X,Y in millimetres":"图纸位置 X、Y（毫米）",
     "Table width in millimetres":"表格宽度（毫米）",
-    "Cut-list source":"切割清单来源",
     "Structural-member features":"结构构件特征",
     "World-bounds axis":"世界边界轴",
     "Source bodies":"源实体",
@@ -434,11 +427,9 @@
     'Count':'数量',
     'Occurrence':'组件实例',
     'Spacing':'间距',
-    'The studio needs JavaScript.':'工作台需要启用 JavaScript。',
-    'Fit model':'缩放至模型','Cycle selection filter':'循环切换选择过滤器','Box selection':'框选','Isolate selection':'隔离所选对象',
-    'Hide selection':'隐藏所选对象','Show all':'显示全部','Edit selection':'编辑所选对象','Suppress or restore':'压缩或恢复',
+    'The studio needs JavaScript.':'工作台需要启用 JavaScript。','Cycle selection filter':'循环切换选择过滤器','Box selection':'框选','Isolate selection':'隔离所选对象',
+    'Hide selection':'隐藏所选对象','Edit selection':'编辑所选对象','Suppress or restore':'压缩或恢复',
     'Toggle section':'切换剖切','Fit the part to the view':'缩放零件以适应视图','Delete the selected feature':'删除所选特征',
-    'Cancel the current operation':'取消当前操作','Apply the current operation':'应用当前操作','Reset keyboard shortcuts':'重置键盘快捷键',
     'Select a face':'选择面','Select an edge':'选择边','Select a vertex':'选择顶点','Select a body':'选择实体',
     'Select a component':'选择组件','Select a feature':'选择特征','No selection':'未选择对象','No active document':'没有活动文档',
     'Create sheet metal':'创建钣金','Base flange':'基体法兰','Edge flange':'边线法兰','Miter flange':'斜接法兰',
@@ -446,53 +437,20 @@
     'Bend allowance':'折弯补偿','K-factor':'K 因子','Thickness':'厚度','Relief':'折弯释放槽',
     'Rip':'撕裂','Hem':'卷边','Corner relief':'拐角释放槽','Sheet metal rule':'钣金规则',
     'Create weld bead':'创建焊缝','Weld path':'焊缝路径','Weld size':'焊缝尺寸','Weld length':'焊缝长度',
-    'Assembly structure':'装配结构','Ground component':'固定组件','Fix component':'固定组件','Float component':'浮动组件',
-    'Insert mate':'添加配合','Suppress mate':'压缩配合','Unsuppress mate':'恢复配合',
-    'Drawing sheet':'工程图图纸','Title block':'标题栏','Projection view':'投影视图','Section view':'剖视图',
-    'Detail view':'局部放大视图','Balloon':'序号球标','Revision':'修订','Revision cloud':'修订云线',
+    'Assembly structure':'装配结构','Ground component':'固定组件','Float component':'浮动组件',
+    'Insert mate':'添加配合','Suppress mate':'压缩配合','Unsuppress mate':'恢复配合','Title block':'标题栏','Projection view':'投影视图',
+    'Detail view':'局部放大视图','Balloon':'序号球标','Revision':'修订',
     'Line weight':'线宽','Line type':'线型','Scale 1:1':'比例 1:1','Export drawing':'导出工程图',
     'Version history':'版本历史','Check in':'签入','Check out':'签出','Create branch':'创建分支',
-    'Initial controlled version':'初始受控版本','Version message':'版本说明'
-    ,'PartMode: CLI-native agentic browser CAD':'PartMode：基于浏览器的参数化 CAD'
+    'Initial controlled version':'初始受控版本','PartMode: CLI-native agentic browser CAD':'PartMode：基于浏览器的参数化 CAD'
     ,'V8 · CLI-native agentic CAD':'V8 · 智能体原生 CAD'
     ,'— Part Design':'— 零件设计','CFG · None':'配置 · 无','Manage part configurations and design table.':'管理零件配置和设计表。'
-    ,'Save project':'保存项目','Open project':'打开项目','Modeling':'建模','Hole Wizard':'孔向导','Thread':'螺纹'
-    ,'Structural member':'结构构件','Weld bead':'焊缝','Sheet metal':'钣金','Solid editing':'实体编辑'
-    ,'Direct Push/Pull':'直接推拉','Replace Face':'替换面','Delete Face':'删除面','Plane':'基准面'
-    ,'Coordinates':'坐标','Curve point':'曲线点','Reference curve':'参考曲线','Align':'对齐','Profile':'轮廓'
-    ,'Path':'路径','Advanced shape':'高级形状','Sweep':'扫掠','Partial revolve':'部分旋转','Draft':'拔模'
-    ,'Thicken':'加厚','Face fillet':'面圆角','Pattern':'阵列','Transform':'变换','Copy':'复制'
-    ,'Scale':'缩放','Navigation':'导航','Top view':'俯视图','Isometric':'等轴测','Fit model':'缩放至模型'
-    ,'Drawing':'工程图','Draw and constrain':'绘制与约束','Line':'直线','Arc':'圆弧','Spline':'样条曲线'
-    ,'Circle':'圆','Polygon':'多边形','Offset':'偏移','Trim':'修剪','Pan':'平移'
-    ,'Create assembly':'创建装配','Insert component':'插入组件','Smart Fastener':'智能紧固件'
-    ,'Linked duplicate':'关联副本','Make independent':'转为独立副本','Component variant':'组件变体'
-    ,'Drag with mates':'使用配合拖动','Rigid mates':'刚性配合','Coincident':'重合','Concentric':'同心'
-    ,'Distance':'距离','Angle':'角度','Parallel':'平行','Tangent':'相切','Revolute':'旋转配合'
-    ,'Slider':'滑动配合','Advanced mates':'高级配合','Symmetry':'对称','Section':'剖切','Explode':'爆炸视图'
-    ,'Top':'顶视','Front':'前视','Right':'右视','Name':'名称','Preset':'预设','Viewport':'视口'
-    ,'PDM':'产品数据管理','History':'历史记录','Design check':'设计检查','Export model':'导出模型'
-    ,'Cut list':'切割清单','Start':'开始','Parametric body':'参数化实体','Origin':'原点'
-    ,'Reference geometry':'参考几何','Base plane':'基准面','Datums':'基准元素','Sketches':'草图'
-    ,'Components':'组件','Mates':'配合','Bodies':'实体','Filter':'筛选','Auto':'自动','Faces':'面'
-    ,'Edges':'边','Vertices':'顶点','Box select':'框选','Edit':'编辑','Hide':'隐藏','Isolate':'隔离'
-    ,'Show all':'显示全部','Suppress':'压缩','New part':'新建零件','Choose a starting point':'选择起点'
-    ,'Browse all templates':'浏览全部模板','Blank sketch':'空白草图','Open a project':'打开项目'
-    ,'Next face':'下一个面','Use this face':'使用此面','Use the base plane':'使用基准面'
-    ,'Radius':'半径','Height':'高度','More options':'更多选项','Result':'结果','Body':'实体'
-    ,'Target':'目标','Press / Pull':'按压 / 拉动','Finish solid':'完成实体','Back to sketch':'返回草图'
-    ,'Selection properties':'选择属性','Feature properties':'特征属性','Parameters':'参数','Model':'模型'
-    ,'Ready':'就绪','Orbit':'旋转视图','Fit':'缩放至适合','Select other':'选择其他'
-    ,'Suppress / restore':'压缩 / 恢复','Construction plane':'构造平面','Feature name':'特征名称'
-    ,'Target body':'目标实体','Target planar face':'目标平面','Replacement body':'替换实体'
-    ,'Replacement planar face':'替换平面','Delete feature':'删除特征','Apply direct edit':'应用直接编辑'
-    ,'Activate':'激活','Configuration name':'配置名称','Parameter overrides':'参数覆盖'
-    ,'Feature suppression':'特征压缩','Save configuration':'保存配置','Branch':'分支','Version':'版本'
-    ,'Initialize PDM':'初始化 PDM','Create version':'创建版本','Submit review':'提交审查'
-    ,'Approve':'批准','Reject':'拒绝','Release':'发布','Mark obsolete':'标记为作废',
+    ,'Save project':'保存项目','Open project':'打开项目','Profile':'轮廓'
+    ,'Body':'实体'
+    ,
 
     // User-facing labels for enum values in the CAD command registry.
-    'new-body':'新建实体','add':'添加','subtract':'减去','intersect':'相交','none':'无','linear':'线性','circular':'圆形',
+    'new-body':'新建实体','add':'添加','none':'无','linear':'线性','circular':'圆形',
     'offset':'偏移','angle':'角度','three-point':'三点','point-normal':'点和法向','midplane':'中间平面','curve-normal':'曲线法向',
     'projected':'投影','composite':'复合','helix':'螺旋线','right':'右旋 / 右侧','left':'左旋 / 左侧','spline':'样条曲线',
     'polyline':'多段线','free':'自由','tangent':'相切','curvature':'曲率连续','path-normal':'沿路径法向','minimum-twist':'最小扭转',
@@ -560,41 +518,23 @@
     'Pattern occurrence':'阵列实例','Linked generated occurrence':'关联生成实例','Source':'源对象','Occurrences':'组件实例',
     'References':'引用','FAILED · last valid body remains visible':'失败 · 仍显示上一个有效实体','Active: ':'活动实体：',
     'Fully defined':'完全约束','Solving…':'正在求解…','Conflict':'冲突','DOF remaining':'个自由度剩余',
-    'Part document required':'需要零件文档','No active body':'没有活动实体','Authored inputs':'输入参数','Repair path':'修复建议',
+    'Part document required':'需要零件文档','Authored inputs':'输入参数','Repair path':'修复建议',
     'Agent transaction':'智能体事务','Review the exact validated document operations below. The editable project remains unchanged until Apply.':'请检查下方已验证的文档操作。点击“应用”前，可编辑项目不会发生更改。',
     'No other saved parts yet':'暂无其他已保存零件','Local parts unavailable':'本地零件不可用',
     'No persistently named planar faces are available':'没有可用的持久命名平面','PartMode local agent bridge':'PartMode 本地智能体桥接',
-    'No drawing set is initialized. PDF output uses one temporary A4 sheet.':'尚未初始化工程图集。PDF 输出将使用临时 A4 图纸。',
-    'The first solid feature creates a body.':'第一个实体特征将创建一个实体。','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
-    'No persistently named planar faces are available':'没有可用的持久命名平面','No authored alignment':'尚无已创建的对齐关系',
-    'Linked generated occurrence':'关联生成实例','Independent B-rep':'独立边界表示','Fillet weld bead':'角焊缝','Direct edit':'直接编辑',
-    'Boolean':'布尔运算','Loft':'放样','Sweep':'扫掠','Mate':'配合','Assembly':'装配','Cut':'切除',
+    'No drawing set is initialized. PDF output uses one temporary A4 sheet.':'尚未初始化工程图集。PDF 输出将使用临时 A4 图纸。','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。','Independent B-rep':'独立边界表示','Fillet weld bead':'角焊缝','Direct edit':'直接编辑',
+    'Boolean':'布尔运算','Mate':'配合',
     'Sketch plane':'草图平面','Constraint type':'约束类型','Add constraint':'添加约束','Reference only':'仅作参考',
-    'No feature or body selected':'未选择特征或实体','Selection properties':'选择属性','Feature properties':'特征属性',
     'Assembly display modes require an assembly document.':'装配显示模式需要装配文档。',
-    'The selected feature is not a structural member.':'所选特征不是结构构件。','The selected feature is not a sheet-metal flange.':'所选特征不是钣金法兰。',
-    'The selected feature is not a weld bead.':'所选特征不是焊缝。','The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。',
     // Feature-history names and viewport interaction labels.
-    'Extrude':'拉伸','Revolve':'旋转','Fillet':'圆角','Chamfer':'倒角','Shell':'抽壳','Boolean':'布尔运算',
-    'Transform':'变换','Split':'分割','Independent B-rep':'独立边界表示','Direct edit':'直接编辑','Feature':'特征',
-    'Fillet weld bead':'角焊缝','Trim / extend':'修剪 / 延伸','Corner treatment':'拐角处理','Gusset':'加劲板','End cap':'端盖',
-    'Push / Pull':'推拉','Direct Push/Pull':'直接推拉','Replace Face':'替换面','Delete Face':'删除面',
-    'Inherit part state':'继承零件状态','Included':'包含','Suppressed':'已压缩','Suppression state for':'特征压缩状态：',
-    'Linked generated occurrence':'关联生成实例','Selected component occurrence: ':'已选择组件实例：','Selected assembly ':'已选择装配：',
-    'The selected feature is not a structural treatment.':'所选特征不是结构处理特征。',
-    'The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。',
-    'The selected feature is not a weld bead.':'所选特征不是焊缝。',
-    'No active body':'没有活动实体','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
-    'No other saved parts yet':'暂无其他已保存零件','Local parts unavailable':'本地零件不可用',
-    'No persistently named planar faces are available':'没有可用的持久命名平面','No drawing set is initialized. PDF output uses one temporary A4 sheet.':'尚未初始化工程图集。PDF 输出将使用临时 A4 图纸。',
+    'Extrude':'拉伸','Fillet':'圆角','Chamfer':'倒角','Shell':'抽壳','Split':'分割','Feature':'特征','Trim / extend':'修剪 / 延伸','Corner treatment':'拐角处理','Gusset':'加劲板','End cap':'端盖',
+    'Push / Pull':'推拉',
+    'Inherit part state':'继承零件状态','Included':'包含','Suppressed':'已压缩','Suppression state for':'特征压缩状态：','Selected component occurrence: ':'已选择组件实例：','Selected assembly ':'已选择装配：',
     'The numeric signed-distance control remains available while the selected planar face is rebuilding.':'所选平面重建期间，仍可使用数值有符号距离控件。',
     'No exact cylindrical face captured.':'未捕获精确圆柱面。','Apply exact preview':'应用精确预览','Preview the exact typed transaction before applying it.':'应用前请预览精确的类型化事务。',
     'Run the exact preview before applying Thread.':'应用螺纹前，请先运行精确预览。','Loading local parts…':'正在加载本地零件…',
     '0 references':'0 个引用','0 sketches':'0 个草图','0 patterns':'0 个阵列','0 occurrences':'0 个实例','0 mates':'0 个配合','0 saved':'0 个已保存项目',
-    'Assembly occurrences':'装配实例','Pattern occurrence':'阵列实例','Body properties':'实体属性','Mate properties':'配合属性',
-    'Fully defined':'完全约束','Solving…':'正在求解…','Conflict':'冲突','Part document required':'需要零件文档',
-    'Authored inputs':'输入参数','Repair path':'修复建议','Agent transaction':'智能体事务',
-    'No other saved parts yet':'暂无其他已保存零件','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
+    'Assembly occurrences':'装配实例',
     "Studio is still starting — try Recover again in a moment.":"工作台仍在启动，请稍后重试恢复。",
     "The studio failed to load. Check your connection and reload.":"工作台加载失败。请检查网络连接并重新加载。",
     "The CAD kernel could not restart. Reload to retry: ":"CAD 几何内核无法重启。请重新加载后重试：",
@@ -701,8 +641,7 @@
     "Save a section view before using Shift+S.":"使用 Shift+S 前，请先保存剖视图。",
     "Select an editable feature or mate before using Edit.":"使用编辑功能前，请选择可编辑特征或配合。",
     "Select a feature, body, component, or mate before using Suppress.":"使用压缩功能前，请选择特征、实体、组件或配合。",
-    "Restored your part — rebuilding…":"已恢复零件，正在重新构建…",
-  });
+    "Restored your part — rebuilding…":"已恢复零件，正在重新构建…",});
   const EN = Object.freeze({});
   const originalText = new WeakMap();
   const renderedText = new WeakMap();
