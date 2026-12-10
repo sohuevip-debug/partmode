@@ -574,6 +574,27 @@
     'Assembly display modes require an assembly document.':'装配显示模式需要装配文档。',
     'The selected feature is not a structural member.':'所选特征不是结构构件。','The selected feature is not a sheet-metal flange.':'所选特征不是钣金法兰。',
     'The selected feature is not a weld bead.':'所选特征不是焊缝。','The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。'
+    // Feature-history names and viewport interaction labels.
+    'Extrude':'拉伸','Revolve':'旋转','Fillet':'圆角','Chamfer':'倒角','Shell':'抽壳','Boolean':'布尔运算',
+    'Transform':'变换','Split':'分割','Independent B-rep':'独立边界表示','Direct edit':'直接编辑','Feature':'特征',
+    'Fillet weld bead':'角焊缝','Trim / extend':'修剪 / 延伸','Corner treatment':'拐角处理','Gusset':'加劲板','End cap':'端盖',
+    'Push / Pull':'推拉','Direct Push/Pull':'直接推拉','Replace Face':'替换面','Delete Face':'删除面',
+    'Inherit part state':'继承零件状态','Included':'包含','Suppressed':'已压缩','Suppression state for':'特征压缩状态：',
+    'Linked generated occurrence':'关联生成实例','Selected component occurrence: ':'已选择组件实例：','Selected assembly ':'已选择装配：',
+    'The selected feature is not a structural treatment.':'所选特征不是结构处理特征。',
+    'The selected feature is not a Hole Wizard feature.':'所选特征不是孔向导特征。',
+    'The selected feature is not a weld bead.':'所选特征不是焊缝。',
+    'No active body':'没有活动实体','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。',
+    'No other saved parts yet':'暂无其他已保存零件','Local parts unavailable':'本地零件不可用',
+    'No persistently named planar faces are available':'没有可用的持久命名平面','No drawing set is initialized. PDF output uses one temporary A4 sheet.':'尚未初始化工程图集。PDF 输出将使用临时 A4 图纸。',
+    'The numeric signed-distance control remains available while the selected planar face is rebuilding.':'所选平面重建期间，仍可使用数值有符号距离控件。',
+    'No exact cylindrical face captured.':'未捕获精确圆柱面。','Apply exact preview':'应用精确预览','Preview the exact typed transaction before applying it.':'应用前请预览精确的类型化事务。',
+    'Run the exact preview before applying Thread.':'应用螺纹前，请先运行精确预览。','Loading local parts…':'正在加载本地零件…',
+    '0 references':'0 个引用','0 sketches':'0 个草图','0 patterns':'0 个阵列','0 occurrences':'0 个实例','0 mates':'0 个配合','0 saved':'0 个已保存项目',
+    'Assembly occurrences':'装配实例','Pattern occurrence':'阵列实例','Body properties':'实体属性','Mate properties':'配合属性',
+    'Fully defined':'完全约束','Solving…':'正在求解…','Conflict':'冲突','Part document required':'需要零件文档',
+    'Authored inputs':'输入参数','Repair path':'修复建议','Agent transaction':'智能体事务',
+    'No other saved parts yet':'暂无其他已保存零件','No active structural members are available. Create or restore a member before authoring this cut list.':'没有可用的活动结构构件。请先创建或恢复构件，再编制此切割清单。'
   });
   const EN = Object.freeze({});
   const originalText = new WeakMap();
